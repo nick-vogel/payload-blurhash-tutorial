@@ -7,6 +7,7 @@ import {
   DEFAULT_COMPONENT_Y,
 } from './defaults.js'
 import { generateBlurhash } from './hooks/generateBlurhash.js'
+import { regenerateHandler } from './endpoints/regenerate.js'
 
 export const blurhashPlugin =
   (options: BlurhashPluginOptions = {}) =>
@@ -71,6 +72,17 @@ export const blurhashPlugin =
           max: 9,
           min: 1,
         },
+        {
+          name: 'blurhashPreview',
+          type: 'ui',
+          admin: {
+            components: {
+              Field:
+                'payload-blurhash-tutorial/client#BlurhashPreview',
+            },
+            position: 'sidebar',
+          },
+        },
       )
       if (!collection.hooks) {
         collection.hooks = {}
@@ -80,5 +92,13 @@ export const blurhashPlugin =
       }
       collection.hooks.afterChange.push(hook)
     }
+    if (!config.endpoints) {
+      config.endpoints = []
+    }
+    config.endpoints.push({
+      handler: regenerateHandler,
+      method: 'post',
+      path: '/blurhash/regenerate',
+    })
     return config
   }
