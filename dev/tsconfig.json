@@ -24,9 +24,6 @@
       ],
       "payload-blurhash-tutorial/client": [
         "../src/exports/client.ts"
-      ],
-      "payload-blurhash-tutorial/rsc": [
-        "../src/exports/rsc.ts"
       ]
     },
     "noEmit": true,

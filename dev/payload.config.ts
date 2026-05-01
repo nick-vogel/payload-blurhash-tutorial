@@ -3,7 +3,7 @@ import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { MongoMemoryReplSet } from 'mongodb-memory-server'
 import path from 'path'
 import { buildConfig } from 'payload'
-import { payloadBlurhashTutorial } from 'payload-blurhash-tutorial'
+import { blurhashPlugin } from 'payload-blurhash-tutorial'
 import sharp from 'sharp'
 import { fileURLToPath } from 'url'
 
@@ -42,6 +42,9 @@ const buildConfigWithMemoryDB = async () => {
       },
       {
         slug: 'media',
+        access: {
+          read: () => true,
+        },
         fields: [],
         upload: {
           staticDir: path.resolve(dirname, 'media'),
@@ -57,13 +60,7 @@ const buildConfigWithMemoryDB = async () => {
     onInit: async (payload) => {
       await seed(payload)
     },
-    plugins: [
-      payloadBlurhashTutorial({
-        collections: {
-          posts: true,
-        },
-      }),
-    ],
+    plugins: [blurhashPlugin({})],
     secret: process.env.PAYLOAD_SECRET || 'test-secret_key',
     sharp,
     typescript: {
